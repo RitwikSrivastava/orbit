@@ -1,3 +1,31 @@
+.asset-viewer {
+  overflow: hidden;
+  border: 1px solid #e4e3df;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgb(25 24 20 / 4%);
+  scroll-margin-top: 32px;
+}
+
+.asset-viewer .asset-viewer-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.asset-viewer .asset-viewer-number {
+  color: #b33a29;
+  font: 500 12px/1 monospace;
+}
+
+.asset-viewer .asset-viewer-heading h2 {
+  margin: 0;
+  color: #20201e;
+  font: 600 22px/1.2 var(--body-font-family);
+  letter-spacing: -0.6px;
+}
+
 .asset-viewer .asset-viewer-viewport {
   position: relative;
   width: 100%;
@@ -15,6 +43,51 @@
 }
 
 .asset-viewer .asset-viewer-fallback {
-  margin: 8px 0 0;
-  font-size: var(--body-font-size-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 18px 24px;
+  border-top: 1px solid #eeede9;
+  font-size: 12px;
+}
+
+.asset-viewer .asset-viewer-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #65655e;
+}
+
+.asset-viewer .asset-viewer-hint::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #72796b;
+}
+
+.asset-viewer .asset-viewer-fallback a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: #383832;
+  font-weight: 500;
+}
+
+.asset-viewer .asset-viewer-fallback a::after {
+  content: '\2197';
+  font-size: 16px;
+}
+
+.asset-viewer .asset-viewer-fallback a:hover {
+  color: #b33a29;
+}
+
+.asset-viewer .asset-viewer-fallback a:focus-visible {
+  outline: 2px solid #b33a29;
+  outline-offset: 4px;
 }

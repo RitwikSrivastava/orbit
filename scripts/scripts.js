@@ -12,6 +12,7 @@ import {
   buildBlock,
 } from './aem.js';
 import buildAssetViewerAutoBlocks from './asset-viewer.js';
+import decorateViewerShowcase from './viewer-showcase.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -154,6 +155,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
+  decorateViewerShowcase(main);
   decorateButtons(main);
 }
 
@@ -167,6 +169,9 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    if (main.classList.contains('viewer-showcase')) {
+      await loadCSS(`${window.hlx.codeBasePath}/styles/viewer-showcase.css`);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }

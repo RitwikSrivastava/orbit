@@ -91,6 +91,21 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
+  if (document.querySelector('main.viewer-showcase')) {
+    const nav = document.createElement('nav');
+    nav.className = 'viewer-showcase-nav';
+    nav.setAttribute('aria-label', 'Main navigation');
+    nav.innerHTML = `
+      <a class="viewer-showcase-brand" href="/" aria-label="Orbit home">
+        <span class="viewer-showcase-mark" aria-hidden="true"></span>orbit<span class="viewer-showcase-brand-dot">.</span>
+      </a>
+      <span class="viewer-showcase-nav-label">The asset experience lab</span>
+      <a class="viewer-showcase-nav-link" href="#viewer-gallery">Explore the collection <span aria-hidden="true">&darr;</span></a>`;
+    nav.querySelector('.viewer-showcase-nav-link').href = `#${document.querySelector('main .viewer-gallery').id}`;
+    block.replaceChildren(nav);
+    return;
+  }
+
   // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';

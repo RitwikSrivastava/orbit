@@ -47,9 +47,28 @@ embedded frame's accessible title. Add a heading before each viewer for a
 showcase page, and repeat the paragraph or block for each asset.
 
 Viewers are responsive, lazy-loaded frames with fullscreen support. Each has
-an "Open viewer in a new tab" link, available even if embedding or asset
+an "Open full view" link, available even if embedding or asset
 loading fails. Assets must be published and accessible to the page's audience;
 the block does not add authentication or bypass delivery permissions.
+
+### Showcase presentation and authored layout
+
+A page containing only two or more Asset Viewer blocks in one section gets
+the Orbit showcase treatment: an introduction, collection jump links, and
+numbered viewer cards. A short paragraph or heading immediately before each
+block becomes its card title. Mixed-content pages retain their normal layout
+and navigation.
+
+The gallery is **one column by default**. To opt into two columns on desktop,
+add this table in the same section as the viewers:
+
+| Section Metadata | |
+| --- | --- |
+| Style | viewer-grid |
+
+Remove `viewer-grid` to return to one column. Two-column galleries stack on
+screens narrower than 1000px. Viewer URLs and titles remain authored content;
+no layout is inferred from how many viewers are on the page.
 
 With the local server running, open `/test/asset-viewer.test.html` to run the
 viewer URL, auto-blocking, and rendering regression checks in a browser.

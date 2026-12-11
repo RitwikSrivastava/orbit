@@ -1,0 +1,296 @@
+body:has(> main.viewer-showcase) {
+  --background-color: #f7f6f2;
+  --text-color: #20201e;
+  --body-font-family: arial, helvetica, sans-serif;
+  --heading-font-family: arial, helvetica, sans-serif;
+  --nav-height: 88px;
+
+  background: var(--background-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(> main.viewer-showcase) footer a {
+  color: #65655e;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1440px;
+  height: var(--nav-height);
+  padding: 0 24px;
+  border-bottom: 1px solid #deddd6;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: #20201e;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-mark {
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  transform: rotate(-35deg) scaleX(0.65);
+  box-shadow: 5px 0 0 -3px var(--background-color), 6px 0 0 -3px currentcolor;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-brand-dot {
+  color: #bd3b2b;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-nav-label {
+  display: none;
+  color: #65655e;
+  font: 11px/1.5 monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+body:has(> main.viewer-showcase) header .viewer-showcase-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: #383832;
+  font-size: 12px;
+}
+
+.viewer-showcase {
+  padding: 0 24px 80px;
+}
+
+.viewer-showcase .viewer-showcase-intro {
+  box-sizing: border-box;
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 56px 0 32px;
+}
+
+.viewer-showcase .viewer-showcase-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #65655e;
+  font: 10px/1.5 monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.viewer-showcase .viewer-showcase-eyebrow > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bd3b2b;
+}
+
+.viewer-showcase .viewer-showcase-story {
+  display: grid;
+  gap: 28px;
+  margin: 24px 0 56px;
+}
+
+.viewer-showcase .viewer-showcase-story h1 {
+  margin: 0;
+  font-size: clamp(56px, 8.3vw, 120px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.viewer-showcase .viewer-showcase-story h1 em {
+  color: #b33a29;
+  font-family: georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+.viewer-showcase .viewer-showcase-summary {
+  max-width: 340px;
+  align-self: end;
+}
+
+.viewer-showcase .viewer-showcase-summary p {
+  margin: 0 0 20px;
+  color: #65655e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.viewer-showcase :where(.viewer-showcase-summary) p:first-child {
+  color: #383832;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+
+.viewer-showcase .viewer-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 44px;
+  border-bottom: 1px solid #b33a29;
+  color: #a33224;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.viewer-showcase .viewer-showcase-cta:hover {
+  color: #72251b;
+  text-decoration: none;
+}
+
+.viewer-showcase .viewer-showcase-collection {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #cecdc5;
+}
+
+.viewer-showcase .viewer-showcase-collection p {
+  margin: 0;
+  color: #65655e;
+  font: 10px/1.5 monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.viewer-showcase .viewer-showcase-collection p:last-child {
+  display: none;
+}
+
+.viewer-showcase .viewer-showcase-count {
+  margin-left: 8px;
+  color: #a33224;
+}
+
+.viewer-showcase .viewer-showcase-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.viewer-showcase .viewer-showcase-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid #deddd6;
+  border-radius: 30px;
+  color: #383832;
+  font-size: 12px;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.viewer-showcase .viewer-showcase-index a span:first-child {
+  color: #8a4a40;
+  font: 10px/1 monospace;
+}
+
+.viewer-showcase a:focus-visible,
+body:has(> main.viewer-showcase) header a:focus-visible {
+  outline: 2px solid #b33a29;
+  outline-offset: 5px;
+}
+
+.viewer-showcase .viewer-showcase-index a:hover {
+  border-color: #b33a29;
+  background: #eee9e1;
+  text-decoration: none;
+}
+
+main.viewer-showcase > .section.viewer-gallery {
+  display: grid;
+  gap: 24px;
+  max-width: 1344px;
+  margin: 0 auto;
+}
+
+main.viewer-showcase > .viewer-gallery > .asset-viewer-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.viewer-showcase .asset-viewer-viewport {
+  height: clamp(340px, 65vw, 520px);
+}
+
+body:has(> main.viewer-showcase) footer {
+  border-top: 1px solid #deddd6;
+  background: #f0efe9;
+  color: #65655e;
+  font-size: 11px;
+}
+
+body:has(> main.viewer-showcase) footer .footer > div {
+  max-width: 1344px;
+  padding: 28px 24px;
+}
+
+@media (width >= 700px) {
+  .viewer-showcase .viewer-showcase-story {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    margin-bottom: 72px;
+  }
+
+  .viewer-showcase .viewer-showcase-story h1 {
+    letter-spacing: -5px;
+  }
+
+  .viewer-showcase .viewer-showcase-collection p:last-child {
+    display: block;
+  }
+
+  body:has(> main.viewer-showcase) header .viewer-showcase-nav-label {
+    display: block;
+  }
+}
+
+@media (width >= 1000px) {
+  .viewer-showcase {
+    padding: 0 48px 104px;
+  }
+
+  .viewer-showcase .viewer-showcase-intro {
+    padding-top: 72px;
+  }
+
+  main.viewer-showcase > .section.viewer-gallery.viewer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .viewer-showcase .viewer-grid .asset-viewer-viewport {
+    height: clamp(360px, 33vw, 480px);
+  }
+
+  body:has(> main.viewer-showcase) header .viewer-showcase-nav,
+  body:has(> main.viewer-showcase) footer .footer > div {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-showcase .viewer-showcase-index a {
+    transition: none;
+  }
+}

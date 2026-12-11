@@ -1,5 +1,6 @@
 import buildAssetViewerAutoBlocks, { isAssetViewerUrl } from '../scripts/asset-viewer.js';
 import decorate from '../blocks/asset-viewer/asset-viewer.js';
+import decorateViewerShowcase from '../scripts/viewer-showcase.js';
 import { buildBlock, decorateBlocks, decorateSections } from '../scripts/aem.js';
 
 const viewerUrl = 'https://delivery-example.adobeaemcloud.com/adobe/assets/urn:aaid:aem:00000000-0000-0000-0000-000000000001/view';
@@ -98,6 +99,63 @@ test('Reports missing or invalid authored URLs without embedding them', () => {
       assert(!block.querySelector('iframe'), 'Expected no invalid frame');
       assert(block.querySelector('[role="status"]'), 'Expected an actionable authoring message');
     });
+});
+
+function showcase(style = '', titles = ['Zoom Viewer', 'Spin Set']) {
+  const main = document.createElement('main');
+  const section = document.createElement('div');
+  titles.forEach((title) => {
+    const label = document.createElement('p');
+    label.textContent = title;
+    section.append(label, buildBlock('asset-viewer', { elems: [link(viewerUrl, viewerUrl)] }));
+  });
+  if (style) section.append(buildBlock('section-metadata', [['Style', style]]));
+  main.append(section);
+  decorateSections(main);
+  decorateBlocks(main);
+  decorateViewerShowcase(main);
+  return main;
+}
+
+test('Keeps showcase layout single-column unless authors request a grid', () => {
+  const main = showcase();
+  assert(main.classList.contains('viewer-showcase'), 'Expected showcase presentation');
+  assert(!main.querySelector('.viewer-grid'), 'Must not automatically opt into two columns');
+  assert(main.querySelectorAll('.viewer-showcase-index a').length === 2, 'Expected viewer jump links');
+  assert(!main.querySelector('.default-content-wrapper'), 'Expected labels to move into cards');
+  main.querySelectorAll('.asset-viewer').forEach(decorate);
+  assert(main.querySelector('h2').textContent === 'Zoom Viewer', 'Expected the authored card title');
+  assert(main.querySelector('iframe').title === 'Zoom Viewer', 'Expected the authored frame title');
+});
+
+test('Uses authored section metadata to opt into two columns', () => {
+  const main = showcase('viewer-grid');
+  assert(main.querySelector('.viewer-gallery.viewer-grid'), 'Expected authored grid style');
+  assert(!main.querySelector('.section-metadata'), 'Metadata must not render as a block');
+  const firstLink = main.querySelector('.viewer-showcase-index a');
+  assert(main.querySelector(firstLink.getAttribute('href')), 'Expected a working card jump target');
+  assert(!showcase('unrelated-style').querySelector('.viewer-grid'), 'Expected explicit grid opt-in');
+});
+
+test('Does not leave empty title wrappers in the authored grid', () => {
+  const main = showcase('viewer-grid', ['', 'Spin Set']);
+  const gallery = main.querySelector('.viewer-gallery');
+  assert(gallery.children.length === 2, 'Expected one grid item per viewer');
+  assert(main.querySelector('.asset-viewer').dataset.viewerTitle === 'Asset viewer 1', 'Expected a fallback title');
+});
+
+test('Leaves mixed-content page presentation unchanged', () => {
+  const main = document.createElement('main');
+  const section = document.createElement('div');
+  section.append(buildBlock('columns', 'Content'));
+  section.append(buildBlock('asset-viewer', { elems: [link()] }));
+  section.append(buildBlock('asset-viewer', { elems: [link()] }));
+  main.append(section);
+  decorateSections(main);
+  decorateBlocks(main);
+  decorateViewerShowcase(main);
+  assert(!main.classList.contains('viewer-showcase'), 'Expected original page presentation');
+  assert(main.querySelector('.columns'), 'Expected other content to remain');
 });
 
 document.body.dataset.testStatus = failures ? 'failed' : 'passed';
